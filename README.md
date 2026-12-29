@@ -34,10 +34,15 @@ Las pruebas comprueban la lógica del juego. Para verificar el montaje, inicia u
 
 ## Diseños 3D para Bambu Studio
 
-| Carpeta | Contenido |
-|---|---|
-| [Versión final](3D/01_Final_validada) | Tapa V15 de pivotes finos, bandeja cerrada y todas las piezas |
-| [Prototipo completo](3D/02_Prototipo_validado) | Bandeja abierta, tapa V15, interior, difusores, teclas y lista de componentes |
-| [Mejoras sin validar](3D/03_Mejoras) | Tapa con pivotes de 6 mm, rejillas, difusores y muestra de una fila |
+La **tapa validada es la V15 con pivotes de 3,24 mm**. El archivo `01_Tapa.3mf` de ambos conjuntos es idéntico al original de referencia `Piano_Montaje/Imprimir/01_Tapa.3mf`.
 
-Cada conjunto de pivotes finos se puede imprimir desde su propia carpeta. Elige uno de los dos para montar un piano.
+| Montaje | Tapa | Bandeja |
+|---|---|---|
+| [Versión final](3D/01_Final_validada) | [V15 de pivotes finos](3D/01_Final_validada/01_Tapa.3mf) | Cerrada V10 |
+| [Prototipo completo](3D/02_Prototipo_validado) | [V15 de pivotes finos](3D/02_Prototipo_validado/01_Tapa.3mf) | Abierta V10 |
+
+Elige una carpeta e imprime sus cinco placas para obtener las 23 piezas de un piano. Las bandejas incluidas son las V10. Falta confirmar si corresponden a las que se imprimieron en las pruebas físicas.
+
+### Mejoras pendientes de validación
+
+La [tapa de pivotes de 6 mm](3D/03_Mejoras/01_Pivotes_6mm) requiere sus propias rejillas y difusores. Para comprobar el ajuste antes de imprimir la tapa completa, empieza por la [muestra de una fila](3D/03_Mejoras/01_Pivotes_6mm/Muestra).

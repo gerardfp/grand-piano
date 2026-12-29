@@ -1,6 +1,8 @@
 # Prototipo · Tapa V15 con pivotes finos
 
-Esta carpeta contiene el juego completo de 23 piezas. La placa 05 corresponde a la bandeja abierta V10 con los cuatro alojamientos MX integrados. Se ha elegido la pareja de bandejas V10 por ser la última revisión disponible. La referencia exacta de la bandeja impresa está por confirmar.
+La [tapa validada](01_Tapa.3mf) tiene pivotes de 3,24 mm y coincide con el original de referencia `Piano_Montaje/Imprimir/01_Tapa.3mf`.
+
+Esta carpeta contiene el juego completo de 23 piezas. La placa 05 corresponde a la bandeja abierta V10 con los cuatro alojamientos MX integrados. La referencia exacta de la bandeja impresa está por confirmar.
 
 | Placa | Piezas por piano |
 |---|---|
