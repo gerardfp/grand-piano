@@ -1,5 +1,9 @@
 # Grand Piano
 
+<p align="center">
+  <img src="GrandPiano-portada.png" width="480" alt="Grand Piano azul con cuatro teclas blancas y doce luces de colores">
+</p>
+
 Juego de cuatro teclas para RP2040-Zero. Pulsa la tecla situada bajo la luz más brillante de la fila inferior. Cada acierto suma un punto, hace bajar las luces y avanza la melodía. Si fallas, los doce LED se ponen rojos durante medio segundo. El reloj sigue corriendo y puedes reintentar la misma nota.
 
 ## Cómo jugar
