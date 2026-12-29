@@ -6,7 +6,17 @@ Juego de cuatro teclas para RP2040-Zero. Pulsa la tecla situada bajo la luz más
 
 En el menú, de izquierda a derecha, las teclas aumentan el tiempo, lo reducen, cambian de canción e inician la partida. Puedes elegir entre 10 y 120 segundos en pasos de 10. El valor inicial es de 30 segundos.
 
-Al terminar verás los puntos y la duración. Pulsa 1 → 2 → 3 → 4 para volver al menú.
+Durante la partida la pantalla muestra solo los segundos restantes y los puntos. En el menú principal los cambios de tiempo se aplican al soltar la tecla. Pulsa **1 y 2 juntas** para configurar el piano.
+
+- **1 · Ranking** — Verás el Top 5 de la duración seleccionada. Recorre los puestos con 1 y 2. La tecla 3 avanza al primer puesto de la siguiente duración sin cambiar el tiempo de juego. Después de 120 s vuelve a 10 s. Vuelve con 4.
+- **2 · Volumen** — Baja con 1 y sube con 2. Cada cambio reproduce un tono de prueba salvo en silencio (0). El máximo es 5. Pulsa 4 para guardar en la Flash y volver.
+- **4 · Volver** — Regresa al menú principal.
+
+Las cinco mejores puntuaciones se guardan en la Flash y se conservan al apagar el piano. Cada duración tiene su propio Top 5 compartido entre todas las canciones. Hace falta al menos un punto. En caso de empate tiene prioridad quien llegó antes.
+
+Si entras en el top 5, los doce LED muestran un arcoíris en movimiento. Las teclas 1, 2 y 3 avanzan la letra correspondiente de A a Z y vuelven a A. Para guardar, pulsa y suelta cuatro veces seguidas la tecla 4. Cambiar una letra reinicia el contador. Espera a que aparezca el resultado antes de apagar.
+
+La pantalla final alterna los puntos y la duración de la partida con los puestos de la clasificación cada dos segundos. Pulsa 1 → 2 → 3 → 4 para volver al menú.
 
 ## Montaje y carga
 

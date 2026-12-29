@@ -1,6 +1,74 @@
 #include "../GrandPiano/Juego.h"
 #include <cassert>
+#include <initializer_list>
 int main() {
+  Juego config;
+  Botones teclas;
+  auto muestra=[&](unsigned mask,unsigned t) {
+    unsigned nuevos=teclas.flancos(mask,t);
+    config.pulsar(teclas.combinar(nuevos,config.menu==PRINCIPAL),t,0);
+  };
+  muestra(2,0); muestra(2,5);
+  muestra(3,60); muestra(3,65);
+  muestra(0,80); muestra(0,85);
+  assert(config.menu==CONFIG && config.duracion==30);
+  config.pulsar(1,0,0);
+  config.pulsar(1,0,0);
+  assert(config.menu==RANKING && config.puestoVisible==4);
+  config.pulsar(2,0,0);
+  assert(config.puestoVisible==0);
+  config.pulsar(8,0,0);
+  config.pulsar(2,0,0);
+  assert(config.menu==VOLUMEN && config.potencia()==128);
+  for(unsigned i=0;i<6;i++) config.pulsar(1,0,0);
+  assert(!config.potencia() && !config.guardar);
+  config.pulsar(8,0,0);
+  assert(config.guardar && config.menu==CONFIG);
+  config.pulsar(8,0,0);
+  muestra(1,100); muestra(1,105); muestra(0,110); muestra(0,115);
+  assert(config.duracion==40 && config.menu==PRINCIPAL);
+  Juego tiempos;
+  for (unsigned d=10;d<=120;d+=10) {
+    tiempos.duracion=d;
+    tiempos.pulsar(8,0,0);
+    tiempos.puntos=130-d;
+    tiempos.actualizar(d*1000);
+    assert(tiempos.estado==INICIALES);
+    for(int k=0;k<4;k++) tiempos.pulsar(8,0,0);
+    for(int k=0;k<4;k++) tiempos.pulsar(1<<k,0,0);
+  }
+  for (unsigned d=10;d<=120;d+=10) {
+    tiempos.duracion=d;
+    tiempos.pulsar(3,0,0);
+    tiempos.pulsar(1,0,0);
+    assert(tiempos.visible().top[0].puntos==130-d && !tiempos.visible().top[1].puntos);
+    for (unsigned i=1;i<=12;i++) {
+      tiempos.pulsar(2,0,0);
+      tiempos.pulsar(4,0,0);
+      unsigned esperado=(d-10+i*10)%120+10;
+      assert(tiempos.tiempoVisible==esperado && tiempos.puestoVisible==0);
+      assert(tiempos.visible().top[0].puntos==130-esperado);
+      assert(tiempos.duracion==d);
+    }
+    tiempos.pulsar(8,0,0);
+    tiempos.pulsar(8,0,0);
+  }
+  Juego r;
+  r.pulsar(8,0,0);
+  r.actualizar(30000);
+  assert(r.estado==FINAL && !r.guardar);
+  for(unsigned p : {4u,2u,7u,9u,3u,5u,3u}) {
+    r.estado=JUGANDO;
+    r.puntos=p;
+    r.pulsar(8,30000,0);
+    assert(!r.paso);
+    if (r.estado==INICIALES) for(int k=0;k<4;k++) r.pulsar(8,0,0);
+    assert(r.estado==FINAL && r.tabla().valida());
+  }
+  assert(r.tabla().top[0].puntos==9 && r.tabla().top[2].puntos==5 && r.tabla().top[4].puntos==3);
+  assert(r.tabla().puesto(3)==5);
+  r.tabla().firma=0;
+  assert(!r.tabla().valida());
   Botones b;
   assert(!b.flancos(1,0) && !b.flancos(0,2));
   assert(!b.flancos(1,3) && b.flancos(1,7)==1 && !b.flancos(1,500));
@@ -25,6 +93,21 @@ int main() {
     }
     assert(j.segundos(t+9999)==1);
     j.actualizar(t+10000);
+    if (i<5) {
+      assert(j.estado==INICIALES);
+      j.pulsar(8,0,0);
+      j.pulsar(1,0,0);
+      assert(!j.paso);
+      j.pulsar(2,0,0);
+      for(int k=0;k<26;k++) j.pulsar(4,0,0);
+      for(int k=0;k<3;k++) j.pulsar(8,0,0);
+      assert(!j.guardar && j.estado==INICIALES);
+      j.pulsar(8,0,0);
+      assert(j.guardar && j.tabla().valida());
+      const Marca &m=j.tabla().top[i];
+      assert(m.puntos==96 && m.nombre[0]=='B' && m.nombre[1]=='B' && m.nombre[2]=='A');
+      j.guardar=false;
+    }
     assert(j.estado==FINAL && j.puntos==96);
     assert(j.segundos(t+10000)==j.duracion);
     j.pulsar(1,0,0); j.pulsar(4,0,0);
