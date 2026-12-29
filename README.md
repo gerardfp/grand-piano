@@ -31,3 +31,13 @@ g++ -std=c++17 -Wall -Wextra pruebas/grand_piano.cpp -o /tmp/grand-piano-test
 ```
 
 Las pruebas comprueban la lógica del juego. Para verificar el montaje, inicia una partida y comprueba que la tecla que indica la OLED coincide con la luz inferior.
+
+## Diseños 3D para Bambu Studio
+
+| Carpeta | Contenido |
+|---|---|
+| [Versión final](3D/01_Final_validada) | Tapa V15 de pivotes finos, bandeja cerrada y todas las piezas |
+| [Prototipo completo](3D/02_Prototipo_validado) | Bandeja abierta, tapa V15, interior, difusores, teclas y lista de componentes |
+| [Mejoras sin validar](3D/03_Mejoras) | Tapa con pivotes de 6 mm, rejillas, difusores y muestra de una fila |
+
+Cada conjunto de pivotes finos se puede imprimir desde su propia carpeta. Elige uno de los dos para montar un piano.
