@@ -56,7 +56,17 @@ int main() {
   Juego r;
   r.pulsar(8,0,0);
   r.actualizar(30000);
-  assert(r.estado==FINAL && !r.guardar);
+  assert(r.estado==JUGANDO && r.segundos(30000)==30);
+  Juego espera;
+  espera.pulsar(8,0,0);
+  espera.pulsar(2,45000,0);
+  assert(espera.bloqueado && espera.segundos(45000)==30);
+  espera.pulsar(1,60000,0);
+  assert(espera.puntos==1 && espera.segundos(60999)==30);
+  espera.pulsar(2,61000,0);
+  assert(espera.bloqueado && espera.segundos(61000)==29);
+  espera.actualizar(90000);
+  assert(espera.estado==INICIALES);
   for(unsigned p : {4u,2u,7u,9u,3u,5u,3u}) {
     r.estado=JUGANDO;
     r.puntos=p;
@@ -91,8 +101,8 @@ int main() {
       assert(j.pulsar(1u<<o,t+520+a*90,a)==canciones[i].hz[a%32]);
       assert(j.puntos==a+1 && j.filas[2]==medio && j.filas[1]==arriba && j.filas[0]==a%4);
     }
-    assert(j.segundos(t+9999)==1);
-    j.actualizar(t+10000);
+    assert(j.segundos(t+10519)==1);
+    j.actualizar(t+10520);
     if (i<5) {
       assert(j.estado==INICIALES);
       j.pulsar(8,0,0);
@@ -109,7 +119,7 @@ int main() {
       j.guardar=false;
     }
     assert(j.estado==FINAL && j.puntos==96);
-    assert(j.segundos(t+10000)==j.duracion);
+    assert(j.segundos(t+10520)==j.duracion);
     j.pulsar(1,0,0); j.pulsar(4,0,0);
     assert(j.paso==0 && j.estado==FINAL);
     for(int k=0;k<4;k++) j.pulsar(1<<k,0,0);

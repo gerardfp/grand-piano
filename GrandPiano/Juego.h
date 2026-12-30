@@ -77,7 +77,7 @@ struct Juego {
   bool bloqueado = false;
 
   unsigned segundos(uint32_t ahora) const {
-    if (estado != JUGANDO) return duracion;
+    if (estado != JUGANDO || puntos == 0) return duracion;
     unsigned usados = (ahora - inicio) / 1000;
     return usados >= duracion ? 0 : duracion - usados;
   }
@@ -107,7 +107,6 @@ struct Juego {
       if (teclas == 2 && duracion > 10) duracion -= 10;
       if (teclas == 4) cancion = (cancion + 1) % numCanciones;
       if (teclas == 8) {
-        inicio = ahora;
         puntos = nota = paso = 0;
         // Seis bits aleatorios, dos por fila.
         for (unsigned f=0; f<3; ++f) filas[f] = (azar >> (2*f)) & 3;
@@ -146,6 +145,7 @@ struct Juego {
     unsigned hz = canciones[cancion].hz[nota];
     if (unica && teclas == (1u << filas[2])) {
       nota = (nota + 1) % 32;
+      if (puntos == 0) inicio = ahora;
       ++puntos;
       filas[2] = filas[1];
       filas[1] = filas[0];

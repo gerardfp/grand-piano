@@ -15,6 +15,7 @@ constexpr uint32_t colores[] = {0xFF0000,0x00FF00,0x0055FF,0xFFBB00};
 uint32_t comienzoNota;
 bool sonando = false;
 std::atomic<uint32_t> pantalla{0};
+std::atomic<uint32_t> puntosRecord{0};
 
 // Coordenadas vistas desde el jugador. Fila 2 junto a las teclas.
 constexpr bool inicioAbajo = true;
@@ -57,6 +58,7 @@ void publicar(uint32_t ahora) {
           (juego.menu<<11) | (valor<<15);
   }
   if (juego.estado == INICIALES) {
+    puntosRecord.store(juego.puntos);
     pantalla.store(INICIALES | (juego.paso<<2) |
       (juego.tabla().puesto(juego.puntos)<<4) | ((codificar(juego.nueva)&32767)<<7));
     static uint32_t ultimo=0;
@@ -187,7 +189,7 @@ void dibujar(uint32_t v) {
   oled.clearBuffer();
   oled.setFont(u8g2_font_6x10_tf);
   if (estado == INICIALES) {
-    snprintf(linea,sizeof linea,"TOP %u   INICIALES",1+((v>>4)&7));
+    snprintf(linea,sizeof linea,"TOP %u   %u pts",1+((v>>4)&7),unsigned(puntosRecord.load()));
     centrar(8,linea);
     oled.setFont(u8g2_font_7x13B_tf);
     for (unsigned i=0;i<3;i++) oled.drawGlyph(12+24*i,21,'A'+((v>>(7+5*i))&31));
